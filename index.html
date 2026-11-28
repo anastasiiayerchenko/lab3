@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №3 — DOM та BOM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Лабораторна робота №3: Об'єктні моделі браузера (DOM та BOM)</h1>
+    <p>DOM Manipulation • XSS Safety • DocumentFragment • History API • Event Delegation</p>
+  </header>
+
+  <main class="grid-layout">
+    <section class="card">
+      <div class="card-header">
+        <span class="badge">Завдання 1</span>
+        <h2>Інтерактивний список задач (XSS-безпечний DOM)</h2>
+      </div>
+
+      <form id="todoForm" class="todo-form">
+        <input
+          type="text"
+          id="todoInput"
+          placeholder="Введіть задачу або XSS-рядок, напр. <img src=x onerror=alert(1)>"
+          required
+        >
+        <button type="submit" class="btn primary">Додати</button>
+      </form>
+
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="all">Усі</button>
+        <button type="button" class="filter-btn" data-filter="active">Активні</button>
+        <button type="button" class="filter-btn" data-filter="completed">Виконані</button>
+        <span id="todoCounter" class="counter">Задач: 0</span>
+      </div>
+
+      <ul id="todoList" class="todo-list"></ul>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <span class="badge">Завдання 3</span>
+        <h2>Клієнтська навігація (BOM History API)</h2>
+      </div>
+
+      <nav class="spa-nav" aria-label="SPA навігація">
+        <button type="button" class="tab-btn active" data-route="home">Головна</button>
+        <button type="button" class="tab-btn" data-route="profile">Профіль</button>
+        <button type="button" class="tab-btn" data-route="settings">Налаштування</button>
+      </nav>
+
+      <div id="spaView" class="spa-view"></div>
+
+      <div class="bom-status">
+        <div><strong>Поточний URL:</strong> <code id="currentUrl"></code></div>
+        <div><strong>Записів в історії (history.length):</strong> <code id="historyLength"></code></div>
+      </div>
+    </section>
+
+    <section class="card full-width">
+      <div class="card-header">
+        <span class="badge">Завдання 2</span>
+        <h2>Бенчмарк рендерингу 2000 записів (Direct DOM vs DocumentFragment)</h2>
+      </div>
+
+      <div class="benchmark-controls">
+        <button type="button" id="btnDirectDom" class="btn danger">Варіант А: Пряма вставка (2000 Reflow)</button>
+        <button type="button" id="btnFragmentDom" class="btn success">Варіант Б: DocumentFragment (1 Reflow)</button>
+        <button type="button" id="btnClearTable" class="btn secondary">Очистити таблицю</button>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <span>Варіант А (Пряма вставка):</span>
+          <strong id="timeDirect">— мс</strong>
+        </div>
+        <div class="metric-box">
+          <span>Варіант Б (DocumentFragment):</span>
+          <strong id="timeFragment">— мс</strong>
+        </div>
+        <div class="metric-box">
+          <span>Приріст продуктивності:</span>
+          <strong id="speedupRatio">—</strong>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="benchmarkTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Ідентифікатор вузла</th>
+              <th>Операція</th>
+              <th>Часова мітка</th>
+            </tr>
+          </thead>
+          <tbody id="benchmarkBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card full-width">
+      <div class="card-header">
+        <span class="badge">Завдання 4</span>
+        <h2>Делегування подій (Event Delegation через closest)</h2>
+      </div>
+
+      <div class="delegation-toolbar">
+        <p>Один обробник події <code>click</code> призначено на батьківський <code>&lt;div id="container"&gt;</code>.</p>
+        <button type="button" id="btnAddFact" class="btn primary">+ Додати динамічну картку</button>
+      </div>
+
+      <div id="container" class="facts-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
